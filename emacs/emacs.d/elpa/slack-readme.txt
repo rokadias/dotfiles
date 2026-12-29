@@ -1,1 +1,0 @@
-Slack client in Emacs.
