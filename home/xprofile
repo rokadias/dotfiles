@@ -19,3 +19,11 @@ if [ -x $(command -v autorandr) ]; then
     autorandr -c
 fi
 
+# Some 4K displays on DP-3 come up at 30Hz although they can do 59.94Hz. Only
+# change the rate when exactly that is detected, as this file is shared between
+# machines.
+if xrandr --query | awk '/^[^ ]/ { dp3 = ($1 == "DP-3") }
+    dp3 && $1 == "3840x2160" && /30\.00\*/ && /59\.94/ { found = 1 }
+    END { exit !found }'; then
+    xrandr --output DP-3 --mode 3840x2160 --rate 59.94
+fi
