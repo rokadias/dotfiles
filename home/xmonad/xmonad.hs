@@ -22,6 +22,7 @@ import XMonad.Hooks.ManageDocks
 import XMonad.Hooks.ManageHelpers
 import XMonad.Hooks.EwmhDesktops
 import XMonad.Util.EZConfig (additionalKeys)
+import XMonad.Prompt.ConfirmPrompt (confirmPrompt)
 import XMonad.Util.Run
 
 myAppendFile :: FilePath -> String -> IO ()
@@ -90,6 +91,7 @@ myKeys =
     -- keepass launch
     [((controlMask .|. altMask, xK_a), spawn "keepass -auto-type")
     , ((myModMask, xK_b), sendMessage ToggleStruts)
+    , ((myModMask .|. shiftMask, xK_q), confirmPrompt def "Log out" $ spawn "loginctl terminate-session \"$XDG_SESSION_ID\"")
     , ((myModMask, xK_d), spawn "exe=`dmenu_path | dmenu -b -w 0` && eval \"exec $exe\"")
     -- , ((altMask, xK_Tab), performPrimaryNeighborView 1)
     , ((myModMask, xK_n), performPrimaryNeighborView 1)
