@@ -1,4 +1,6 @@
 ;; -*- lexical-binding: t; -*-
+(use-package eglot-java :commands eglot-java-mode)
+
 (defun on-java-load ()
   (eglot-java-mode)
   )

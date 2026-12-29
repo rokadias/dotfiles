@@ -3,7 +3,10 @@
 ;; with closures to keep values when defined.
 (set (make-local-variable 'lexical-binding) t)
 
-(autoload 'js2-mode "js2-mode" "JavaScript editing mode" t)
+(use-package js2-mode :commands js2-mode)
+(use-package js-comint :defer t)
+(use-package prettier-js :commands prettier-js-mode)
+(use-package typescript-mode :demand t)
 (setq auto-mode-alist (append '(("\\.js$" . js2-mode)) auto-mode-alist))
 
 (setq js-indent-level 2
@@ -105,7 +108,8 @@
   :hook (web-mode . lsp))
 (setq lsp-disabled-clients '(eslint))
 
-(require 'tree-sitter)
+(use-package tree-sitter :demand t)
+(use-package tree-sitter-langs :defer t)
 (define-derived-mode typescriptreact-mode typescript-mode "Typescript TSX")
 (add-to-list 'auto-mode-alist '("\\.tsx\\'" . typescriptreact-mode))
 ;; by default, typescript-mode is mapped to the treesitter typescript parser

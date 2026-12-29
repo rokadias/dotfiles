@@ -11,8 +11,12 @@
 
 (icomplete-mode 99)
 (ido-mode 1)
-(ido-vertical-mode 1)
-(ido-complete-space-or-hyphen-mode 1)
+(use-package ido-vertical-mode
+  :demand t
+  :config (ido-vertical-mode 1))
+(use-package ido-complete-space-or-hyphen
+  :demand t
+  :config (ido-complete-space-or-hyphen-mode 1))
 
 (setq ;; Use it for many file dialogs
       ido-everywhere t
@@ -34,8 +38,9 @@
 
 (setq tags-revert-without-query t)
 
-(require 'editorconfig)
-(editorconfig-mode 1)
+(use-package editorconfig
+  :demand t
+  :config (editorconfig-mode 1))
 
 (setq column-number-mode t)
 (pending-delete-mode 1)
@@ -89,8 +94,12 @@
 (when is-cygwin
   (setq find-program "/cygdrive/c/cygwin/bin/find.exe"))
 
+(use-package exec-path-from-shell
+  :if is-mac
+  :demand t
+  :config (exec-path-from-shell-initialize))
+
 (when is-mac
-  (exec-path-from-shell-initialize)
   (setq mac-command-modifier 'meta)
   (setq mac-option-modifier 'super))
 

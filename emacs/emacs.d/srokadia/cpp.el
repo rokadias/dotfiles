@@ -1,4 +1,7 @@
 ;; -*- lexical-binding: t; -*-
+(use-package cc-mode :ensure nil :demand t)
+(use-package clang-format :commands clang-format-buffer)
+
 (defun on-clang-load ()
   (set-bazel-compile-command)
   (clang-format-save-hook-for-this-buffer)
@@ -30,6 +33,3 @@
   (shell-command
    (format "%s -f TAGS -e -R %s" path-to-ctags (directory-file-name dir-name)))
 )
-
-
-(define-key c++-mode-map (kbd "M-M") 'bazel-compile-run-test)

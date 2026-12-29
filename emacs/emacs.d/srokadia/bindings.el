@@ -58,62 +58,38 @@
 (global-set-key [(control c) (l)] 'org-store-link)
 (global-set-key [(control c) (a)] 'org-agenda)
 
-(autoload 'omnisharp-mode "omnisharp-mode" "Minor mode for C# intellisense." t)
-(require 'omnisharp)
-;; omnisharp config
-(define-key omnisharp-mode-map (kbd "C-; C-b") 'omnisharp-go-to-definition)
-(define-key omnisharp-mode-map (kbd "C-; C-f") '(lambda () (interactive) (omnisharp-fix-usings) (sort-using-statements) (fix-namespace-curly-braces)))
-(define-key omnisharp-mode-map (kbd "C-; C-k") 'omnisharp-find-usages-with-ido)
-(define-key omnisharp-mode-map (kbd "C-; C-r") 'omnisharp-rename)
-(define-key omnisharp-mode-map (kbd "C-; C-t") 'omnisharp-run-tests)
-(define-key omnisharp-mode-map (kbd "C-; C-,") 'omnisharp-navigate-to-solution-file)
-(define-key omnisharp-mode-map (kbd "C-; C-s") 'omnisharp-navigate-to-current-file-member)
-(define-key omnisharp-mode-map (kbd "C-; C-.") 'omnisharp-current-type-information)
-(define-key omnisharp-mode-map (kbd "C-; C-/") 'omnisharp-current-type-documentation)
-(define-key omnisharp-mode-map (kbd "C-; C-SPC") 'omnisharp-auto-complete)
+(use-package multiple-cursors
+  :bind (("C-S-c C-S-c" . mc/edit-lines)
+         ("C-M-k" . mc/mark-next-like-this)
+         ("C-M-j" . mc/mark-previous-like-this)
+         ("C-c C-k" . mc/mark-all-like-this)))
 
-(require 'multiple-cursors)
+(use-package helm
+  :bind (("M-x" . helm-M-x)
+         ("C-M-/" . helm-dabbrev)))
 
-(global-set-key (kbd "C-S-c C-S-c") 'mc/edit-lines)
+(use-package string-inflection
+  :bind ("C-c C-u" . string-inflection-underscore))
 
-(global-set-key (kbd "C-M-k") 'mc/mark-next-like-this)
-(global-set-key (kbd "C-M-j") 'mc/mark-previous-like-this)
-(global-set-key (kbd "C-c C-k") 'mc/mark-all-like-this)
+(use-package eglot
+  :demand t
+  :bind (:map eglot-mode-map
+              ("C-; C-." . eldoc)
+              ("C-; C-b" . eglot-find-typeDefinition)
+              ("C-; C-k" . xref-find-references)
+              ("C-; C-r" . eglot-rename)
+              ("C-; C-i" . eglot-code-actions)))
 
-;; Helm mode config
-(global-set-key (kbd "M-x") 'helm-M-x)
-(global-set-key (kbd "C-M-/") 'helm-dabbrev)
+(use-package lsp-ui
+  :demand t
+  :bind (:map lsp-ui-imenu-mode-map
+              ("p" . up)
+              ("n" . down)
+              ("M-p" . lsp-ui-imenu--prev-kind)
+              ("M-n" . lsp-ui-imenu--next-kind)))
 
 ;; uuidgen
 (global-set-key (kbd "C-x g") '(lambda () (interactive) (insert (trim-string (shell-command-to-string "sequuid")))))
-
-;; tide
-(require 'tide)
-(define-key tide-mode-map (kbd "C-; C-k") 'tide-references)
-(define-key tide-mode-map (kbd "C-; C-r") 'tide-rename-symbol)
-
-;; string-inter
-(global-set-key (kbd "C-c C-u") 'string-inflection-underscore)
-
-(require 'eglot)
-(define-key eglot-mode-map (kbd "C-; C-.") 'eldoc)
-(define-key eglot-mode-map (kbd "C-; C-b") 'eglot-find-typeDefinition)
-(define-key eglot-mode-map (kbd "C-; C-k") 'xref-find-references)
-(define-key eglot-mode-map (kbd "C-; C-r") 'eglot-rename)
-(define-key eglot-mode-map (kbd "C-; C-i") 'eglot-code-actions)
-;; (define-key lsp-mode-map (kbd "C-; C-f") 'lsp-ui-imenu)
-
-(require 'lsp-ui)
-(define-key lsp-ui-imenu-mode-map (kbd "p") 'up)
-(define-key lsp-ui-imenu-mode-map (kbd "n") 'down)
-(define-key lsp-ui-imenu-mode-map (kbd "M-p") 'lsp-ui-imenu--prev-kind)
-(define-key lsp-ui-imenu-mode-map (kbd "M-n") 'lsp-ui-imenu--next-kind)
-
-
-(require 'rust-mode)
-(define-key rust-mode-map (kbd "C-c C-l") 'flymake-show-diagnostics-buffer)
-(define-key rust-mode-map (kbd "C-c C-n") 'flymake-goto-next-error)
-(define-key rust-mode-map (kbd "C-c C-p") 'flymake-goto-prev-error)
 
 ;; Presenting in screenshare
 (global-set-key (kbd "C-x <C-M-return>") '(lambda () (interactive) (text-scale-adjust 2)))
@@ -146,64 +122,3 @@
 (global-set-key (kbd "C-x g") 'eww)
 (global-set-key (kbd "C-x <C-return>") 'browse-url)
 (global-set-key (kbd "C-x <C-S-return>") 'browse-url-of-file)
-
-;; terminal
-(require 'term)
-(define-key term-mode-map (kbd "C-c C-y") 'term-paste)
-(global-set-key (kbd "<M-S-return>") 'saqib-ansi-terminal)
-
-;; restclient
-(require 'restclient)
-(define-key restclient-mode-map (kbd "M-p") 'restclient-jump-prev)
-(define-key restclient-mode-map (kbd "M-n") 'restclient-jump-next)
-
-(require 'yasnippet)
-(global-set-key (kbd "C-,") 'yas-expand)
-
-(require 'github-review)
-(define-key github-review-mode-map (kbd "M-DEL") 'backward-kill-word)
-
-(require 'python)
-(require 'pyimport)
-(define-key python-mode-map (kbd "C-; C-c") 'pyimport-remove-unused)
-(define-key python-mode-map (kbd "C-; M-w") 'python-copy-get-library-path)
-(define-key python-mode-map (kbd "C-; C-w") 'python-copy-get-file-path)
-
-(require 'python-black)
-(define-key python-mode-map (kbd "C-; C-f") 'python-black-buffer)
-
-(require 'python-pytest)
-(define-key python-mode-map (kbd "C-; C-t") 'python-pytest-file)
-
-(require 'importmagic)
-(define-key importmagic-mode-map (kbd "C-; a") '(lambda () (interactive) (importmagic--auto-update-index)))
-(define-key importmagic-mode-map (kbd "C-; C-a")
-  '(lambda () (interactive)
-       (when (not (and importmagic-server (epc:live-p importmagic-server)))
-         (epc:stop-epc importmagic-server)
-         (setq importmagic-server
-               (epc:start-epc (importmagic--epc-python-interpreter)
-                              (importmagic--epc-args))
-               )
-         )
-       (importmagic-fix-symbol-at-point)
-       )
-  )
-
-(defun build-import-statement (symbol library-path prefix)
-  (if prefix
-      (format "import %s" symbol)
-    (format "from %s import %s" library-path symbol)
-    )
-  )
-
-(defun importmagic-build-import-statement (prefix)
-  (interactive "P")
-  (let* ((symbol (thing-at-point 'symbol t))
-         (default-library-path (python-get-last-suitable-library-path (current-buffer)))
-         (default-import-statement (build-import-statement symbol default-library-path prefix))
-         (library-path (read-string (format "import statement '%s' (%s): " default-import-statement default-library-path) nil nil default-library-path nil)))
-    (importmagic--fix-imports (concat (build-import-statement symbol library-path prefix) "\n") 2 2)
-    )
-  )
-(define-key importmagic-mode-map (kbd "C-; C-S-a") 'importmagic-build-import-statement)

@@ -2,6 +2,58 @@
 ;;; Commentary:
 ;;; Sets general things that I like.
 ;;; Code:
+(use-package python
+  :ensure nil
+  :demand t
+  :bind (:map python-mode-map
+              ("C-; M-w" . python-copy-get-library-path)
+              ("C-; C-w" . python-copy-get-file-path)))
+
+(use-package pyimport
+  :demand t
+  :bind (:map python-mode-map
+              ("C-; C-c" . pyimport-remove-unused)))
+
+(use-package python-black
+  :demand t
+  :bind (:map python-mode-map
+              ("C-; C-f" . python-black-buffer)))
+
+(use-package python-pytest
+  :demand t
+  :bind (:map python-mode-map
+              ("C-; C-t" . python-pytest-file)))
+
+(use-package importmagic
+  :demand t
+  :config
+  (define-key importmagic-mode-map (kbd "C-; a") '(lambda () (interactive) (importmagic--auto-update-index)))
+  (define-key importmagic-mode-map (kbd "C-; C-a")
+    '(lambda () (interactive)
+       (when (not (and importmagic-server (epc:live-p importmagic-server)))
+         (epc:stop-epc importmagic-server)
+         (setq importmagic-server
+               (epc:start-epc (importmagic--epc-python-interpreter)
+                              (importmagic--epc-args))))
+       (importmagic-fix-symbol-at-point)))
+  (define-key importmagic-mode-map (kbd "C-; C-S-a") 'importmagic-build-import-statement))
+
+(use-package pyenv-mode :defer t)
+(use-package flymake-ruff :commands flymake-ruff-load)
+
+(defun build-import-statement (symbol library-path prefix)
+  (if prefix
+      (format "import %s" symbol)
+    (format "from %s import %s" library-path symbol)))
+
+(defun importmagic-build-import-statement (prefix)
+  (interactive "P")
+  (let* ((symbol (thing-at-point 'symbol t))
+         (default-library-path (python-get-last-suitable-library-path (current-buffer)))
+         (default-import-statement (build-import-statement symbol default-library-path prefix))
+         (library-path (read-string (format "import statement '%s' (%s): " default-import-statement default-library-path) nil nil default-library-path nil)))
+    (importmagic--fix-imports (concat (build-import-statement symbol library-path prefix) "\n") 2 2)))
+
 (defun on-python-load ()
   (require 'importmagic)
   (require 'lsp-pyright)
@@ -113,29 +165,32 @@
       (message "Found python version file at %s" python-version-file)
       (pyenv-mode-set (s-trim (f-read-text python-version-file 'utf-8))))))
 
-(require 'lsp)
-(require 'lsp-pyright)
-(lsp-register-client
- (make-lsp-client
-  :new-connection (lsp-tramp-connection (lambda ()
-                                          (cons (lsp-package-path 'pyright)
-                                                lsp-pyright-langserver-command-args)))
-  :major-modes '(python-mode)
-  :remote? t
-  :server-id 'pyright-remote
-  :multi-root lsp-pyright-multi-root
-  :priority 3
-  :initialized-fn (lambda (workspace)
-                    (with-lsp-workspace workspace
-                      ;; we send empty settings initially, LSP server will ask for the
-                      ;; configuration of each workspace folder later separately
-                      (lsp--set-configuration
-                       (make-hash-table :test 'equal))))
-  :download-server-fn (lambda (_client callback error-callback _update?)
-                        (lsp-package-ensure 'pyright callback error-callback))
-  :notification-handlers (lsp-ht ("pyright/beginProgress" 'lsp-pyright--begin-progress-callback)
-                                 ("pyright/reportProgress" 'lsp-pyright--report-progress-callback)
-                                 ("pyright/endProgress" 'lsp-pyright--end-progress-callback))))
+(use-package lsp-pyright
+  :demand t
+  :config
+  (require 'lsp)
+  (lsp-register-client
+   (make-lsp-client
+    :new-connection (lsp-tramp-connection (lambda ()
+                                            (cons (lsp-package-path 'pyright)
+                                                  lsp-pyright-langserver-command-args)))
+    :major-modes '(python-mode)
+    :remote? t
+    :server-id 'pyright-remote
+    :multi-root lsp-pyright-multi-root
+    :priority 3
+    :initialized-fn (lambda (workspace)
+                      (with-lsp-workspace workspace
+                        ;; we send empty settings initially, LSP server will ask for the
+                        ;; configuration of each workspace folder later separately
+                        (lsp--set-configuration
+                         (make-hash-table :test 'equal))))
+    :download-server-fn (lambda (_client callback error-callback _update?)
+                          (lsp-package-ensure 'pyright callback error-callback))
+    :notification-handlers (lsp-ht ("pyright/beginProgress" 'lsp-pyright--begin-progress-callback)
+                                   ("pyright/reportProgress" 'lsp-pyright--report-progress-callback)
+                                   ("pyright/endProgress" 'lsp-pyright--end-progress-callback)))))
+
 (setq-default post-command-hook
               (--filter (not (and (consp it)
                                   (eq (car it) 'closure)
@@ -158,7 +213,7 @@
 (provide 'python)
 ;;; python.el ends here
 
-(provide 'jinja2-mode)
+(use-package jinja2-mode :defer t)
 (setq auto-mode-alist (append '(("\\.jinja$" . jinja2-mode)) auto-mode-alist))
 (when (auth-source-search :host "codestats.net")
   (add-hook 'jinja2-mode-hook #'code-stats-mode))

@@ -227,7 +227,17 @@
     )
   )
 
-(require 'ghub)
-(require 'github-notifier)
-(setq github-notifier-token (ghub--token "api.github.com" "rokadias" "github-review"))
-(github-notifier-mode 1)
+(use-package magit :defer t)
+
+(use-package ghub :demand t)
+
+(use-package github-notifier
+  :demand t
+  :config
+  (setq github-notifier-token (ghub--token "api.github.com" "rokadias" "github-review"))
+  (github-notifier-mode 1))
+
+(use-package github-review
+  :demand t
+  :bind (:map github-review-mode-map
+              ("M-DEL" . backward-kill-word)))

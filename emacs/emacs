@@ -35,5 +35,4 @@
     (load-uid-library non-order-libraries)))
 
 (load-uid-libraries)
-(add-hook 'after-init-hook #'load-uid-libraries)
 (put 'set-goal-column 'disabled nil)

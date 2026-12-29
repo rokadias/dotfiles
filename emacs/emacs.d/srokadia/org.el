@@ -1,4 +1,7 @@
 ;; -*- lexical-binding: t; -*-
+(use-package ob-mermaid :demand t)
+(use-package todoist :commands todoist-mode)
+
 (setq org-startup-indented 1)
 (setq org-log-done t)
 

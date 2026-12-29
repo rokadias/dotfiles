@@ -1,4 +1,6 @@
 ;; -*- lexical-binding: t; -*-
+(use-package web-mode :defer t)
+
 (setq auto-mode-alist (append '(("\\.aspx$" . html-mode)) auto-mode-alist))
 (setq auto-mode-alist (append '(("\\.ascx$" . html-mode)) auto-mode-alist))
 (setq auto-mode-alist (append '(("\\.html$" . html-mode)) auto-mode-alist))

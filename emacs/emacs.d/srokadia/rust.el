@@ -4,8 +4,22 @@
 
 
 ;; (setq lsp-rust-server 'rust-analyzer)
-(require 'lsp)
-(require 'lsp-rust)
+(use-package lsp-mode
+  :demand t
+  :config
+  (require 'lsp)
+  (require 'lsp-rust))
+
+(use-package rust-mode
+  :demand t
+  :bind (:map rust-mode-map
+              ("C-c C-l" . flymake-show-diagnostics-buffer)
+              ("C-c C-n" . flymake-goto-next-error)
+              ("C-c C-p" . flymake-goto-prev-error)
+              ("M-M" . rust-compile-run-test)))
+
+(use-package cargo :commands cargo-minor-mode)
+(use-package racer :defer t)
 ;; (load-uid-library '("ra-emacs-lsp"))
 
 (add-hook 'rust-mode-hook #'lsp)
@@ -40,8 +54,6 @@
       )
     )
   )
-(define-key rust-mode-map (kbd "M-M") 'rust-compile-run-test)
-
 ;; (lsp-register-client
 ;;  (make-lsp-client :new-connection (lsp-stdio-connection (lambda () lsp-rust-rls-server-command))
 ;;                   :major-modes '(rust-mode rustic-mode)

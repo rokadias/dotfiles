@@ -19,6 +19,16 @@
   ;;(aider-magit-setup-transients)) ;; add aider magit function to magit menu
   (require 'aider-helm))
 
+;; Loaded early because csharp.el and others use its variables; see yasnippet.el.
+(use-package yasnippet :demand t)
+
+;; Loaded before company so that `company-tide' also gets yasnippet below.
+(use-package tide
+  :demand t
+  :bind (:map tide-mode-map
+              ("C-; C-k" . tide-references)
+              ("C-; C-r" . tide-rename-symbol)))
+
 (defun company-backend-with-yas (backends)
   (if (and (listp backends) (memq 'company-yasnippet backends))
       backends
@@ -27,7 +37,9 @@
               (list backends))
             '(:with company-yasnippet))))
 
-(require 'company)
-(setq company-backends (mapcar #'company-backend-with-yas company-backends))
-(setq company-dabbrev-downcase 0)
-(setq company-idle-delay 0)
+(use-package company
+  :demand t
+  :config
+  (setq company-backends (mapcar #'company-backend-with-yas company-backends))
+  (setq company-dabbrev-downcase 0)
+  (setq company-idle-delay 0))

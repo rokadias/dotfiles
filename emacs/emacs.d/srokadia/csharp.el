@@ -1,11 +1,10 @@
 ;; c# mode  -*- lexical-binding: t; -*-
-(autoload 'csharp-mode "csharp-mode" "Major mode for editing C# code." t)
-(require 'csharp-mode)
-(setq auto-mode-alist (append '(("\\.csx$" . csharp-mode)) auto-mode-alist))
+(use-package csharp-mode
+  :demand t
+  :mode "\\.csx\\'")
 
 ;; hack, c# mode causes problems if this isn't loaded
-(when (package-installed-p 'flymake)
-  (require 'flymake))
+(use-package flymake :ensure nil :demand t)
 
 (let ((csharp-mode-snippets (concat yasnippets-root "csharp-mode")))
   (when (file-exists-p csharp-mode-snippets)
@@ -171,14 +170,24 @@
       (set-csharp-compile-command))))
 (define-key csharp-mode-map (kbd "C-M-m") 'compile-full-msbuild)
 
-(when (package-installed-p 'csharp-mode))
-
 (add-hook 'csharp-mode-hook 'on-csharp-loaded)
 (add-hook 'csharp-mode-hook 'c-set-style-stroustrup)
 (add-hook 'csharp-mode-hook 'comment-fill-mode-hook)
 
-(when (package-installed-p 'omnisharp)
-  (require 'omnisharp)
+(use-package omnisharp
+  :demand t
+  :bind (:map omnisharp-mode-map
+              ("C-; C-b" . omnisharp-go-to-definition)
+              ("C-; C-f" . (lambda () (interactive) (omnisharp-fix-usings) (sort-using-statements) (fix-namespace-curly-braces)))
+              ("C-; C-k" . omnisharp-find-usages-with-ido)
+              ("C-; C-r" . omnisharp-rename)
+              ("C-; C-t" . omnisharp-run-tests)
+              ("C-; C-," . omnisharp-navigate-to-solution-file)
+              ("C-; C-s" . omnisharp-navigate-to-current-file-member)
+              ("C-; C-." . omnisharp-current-type-information)
+              ("C-; C-/" . omnisharp-current-type-documentation)
+              ("C-; C-SPC" . omnisharp-auto-complete))
+  :config
   (setq omnisharp-server-executable-path "~/.omnisharp/stdio/run")
   (setq omnisharp-use-http t)
   (setq omnisharp-eldoc-support t)
@@ -277,7 +286,6 @@
                     compilation-error-regexp-alist-alist))
         (add-to-list 'compilation-error-regexp-alist-alist regexp)))
 
-(autoload 'omnisharp-mode "omnisharp-mode" "Minor mode for C# intellisense." t)
 (add-hook 'csharp-mode-hook 'omnisharp-mode)
 
 (setq system-namespaces '("System"))

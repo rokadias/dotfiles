@@ -1,4 +1,6 @@
 ;; -*- lexical-binding: t; -*-
+(use-package polymode :demand t)
+
 (setq jsx-indent-level 2)
 
 (define-innermode poly-jsx-html-innermode

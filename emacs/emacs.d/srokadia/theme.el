@@ -3,6 +3,10 @@
 
 (require 'cl)
 
+(use-package gotham-theme :defer t)
+(use-package flatland-theme :defer t)
+(use-package sublime-themes :defer t)
+
 ;; load the first available theme
 (when window-system
   (let* ((themes (custom-available-themes))

@@ -1,5 +1,8 @@
 ;; -*- lexical-binding: t; -*-
-(require 'restclient)
-
-(setq auto-mode-alist (append '(("\\.request$" . restclient-mode)) auto-mode-alist))
-(setq auto-mode-alist (append '(("\\.rest$" . restclient-mode)) auto-mode-alist))
+(use-package restclient
+  :demand t
+  :mode (("\\.request\\'" . restclient-mode)
+         ("\\.rest\\'" . restclient-mode))
+  :bind (:map restclient-mode-map
+              ("M-p" . restclient-jump-prev)
+              ("M-n" . restclient-jump-next)))

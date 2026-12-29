@@ -3,6 +3,13 @@
 ;;; Sets general things that I like for working with terminals.
 ;;; Code:
 (require 'tramp)
+
+(use-package term
+  :ensure nil
+  :demand t
+  :bind (("<M-S-return>" . saqib-ansi-terminal)
+         :map term-mode-map
+         ("C-c C-y" . term-paste)))
 (defun saqib-ansi-terminal (name &optional path)
   "Opens an ansi terminal at the given PATH.
 If no PATH is given, it will use the default value of

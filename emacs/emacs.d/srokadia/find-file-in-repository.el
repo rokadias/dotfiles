@@ -1,6 +1,7 @@
 ;; -*- lexical-binding: t; -*-
-(when (package-installed-p 'find-file-in-repository)
-  (require 'find-file-in-repository)
+(use-package find-file-in-repository
+  :demand t
+  :config
   (when is-w32
     (defun ffir-shell-command (command file-separator working-dir)
       "Executes 'command' and returns the list of printed files in
