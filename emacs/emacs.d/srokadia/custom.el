@@ -19,7 +19,8 @@
  '(company-tooltip-idle-delay 1000)
  '(compilation-window-height 50)
  '(custom-safe-themes
-   '("3a2e0c5597f6d74d99daa2b5bbbc2a653d02d6b88fcd73d3c84ebf25cde37b3f"
+   '("ee108187b73f96279cfa464994d4184ef8bcc5f792349e507d334e4ae704ceeb"
+     "3a2e0c5597f6d74d99daa2b5bbbc2a653d02d6b88fcd73d3c84ebf25cde37b3f"
      "ea287582eaea4e0c0a991ad0aa42f679f21b8d92766762bcc4d730d4aa6c8fd7"
      "117efd35bd4451a2d4ee0180cb2dbfc8601af5c4d9ade3ea575d2afdda0feb82"
      "bb7303ab60750380957d8205794d031ab222390673ff6dd6369d0277b966c1d4"
