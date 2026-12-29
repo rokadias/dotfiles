@@ -1,18 +1,4 @@
 *.elc
 
-# Packages are installed by use-package. These are no longer in any archive,
-# so they stay in the repository.
-emacs/emacs.d/elpa/*
-!emacs/emacs.d/elpa/doremi-20170221.1634/
-!emacs/emacs.d/elpa/doremi-frm-20170221.1632/
-!emacs/emacs.d/elpa/faces+-20170222.1745/
-!emacs/emacs.d/elpa/frame-cmds-20170819.1358/
-!emacs/emacs.d/elpa/frame-fns-20170222.1759/
-!emacs/emacs.d/elpa/frame-restore-20140811.1409/
-!emacs/emacs.d/elpa/hexrgb-20170304.1213/
-!emacs/emacs.d/elpa/jsx-mode-20130908.1724/
-!emacs/emacs.d/elpa/react-snippets-20210430.1510/
-!emacs/emacs.d/elpa/typing-practice-0.1/
-!emacs/emacs.d/elpa/wiki-20120807.1458/
-!emacs/emacs.d/elpa/ws-trim-1.4/
-!emacs/emacs.d/elpa/zoom-frm-20170309.1439/
+# Packages are installed by use-package.
+emacs/emacs.d/elpa/

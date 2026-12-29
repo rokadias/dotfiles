@@ -38,6 +38,16 @@
 
 (setq tags-revert-without-query t)
 
+;; zoom-frm and the two libraries it needs are in no package archive, so
+;; they come from GitHub.  Keep this order: each one needs those above it.
+(use-package frame-fns
+  :vc (:url "https://github.com/emacsmirror/frame-fns" :rev :newest))
+(use-package frame-cmds
+  :vc (:url "https://github.com/emacsmirror/frame-cmds" :rev :newest))
+(use-package zoom-frm
+  :vc (:url "https://github.com/emacsmirror/zoom-frm" :rev :newest)
+  :commands (toggle-zoom-frame zoom-frm-in zoom-frm-out zoom-frm-unzoom))
+
 (use-package editorconfig
   :demand t
   :config (editorconfig-mode 1))

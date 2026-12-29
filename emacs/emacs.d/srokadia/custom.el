@@ -68,22 +68,25 @@
  '(package-selected-packages
    '(ace-jump-mode ack aider async auto-virtualenvwrapper bazel cargo cargo-mode clang-format
                    claude-code code-stats company-go company-racer dash-at-point dockerfile-mode
-                   doremi-frm editorconfig eglot eglot-java ein eslintd-fix
-                   exec-path-from-shell expand-region find-file-in-repository flatland-theme
-                   floobits flycheck-eglot flycheck-golangci-lint flycheck-rust flymake-go
-                   flymake-ruff frame-restore fsharp-mode fsm github-notifier github-review glab
-                   gnu-elpa-keyring-update go-errcheck go-imports go-mode go-playground go-scratch
-                   golint gotham-theme haskell-mode hcl-mode helm helm-xref hound
-                   ido-complete-space-or-hyphen ido-vertical-mode importmagic jq-mode js-comint
-                   js-doc json-mode jsonnet-mode jss jsx-mode jupyter key-chord lsp-mode lsp-pyright
-                   lsp-ui markdown-preview-eww markdown-preview-mode mediawiki multiple-cursors
-                   node-resolver nodejs-repl nvm ob-mermaid omnisharp org-jira ox-clip ox-gfm
-                   pabbrev php-mode poly-ansible poly-markdown powershell prettier prettier-js
-                   protobuf-mode pyenv-mode pyimport python-black python-isort python-pytest racer
-                   react-snippets restclient rjsx-mode rust-mode rust-playground scss-mode smex
+                   editorconfig eglot eglot-java ein eslintd-fix exec-path-from-shell expand-region
+                   find-file-in-repository flatland-theme floobits flycheck-eglot
+                   flycheck-golangci-lint flycheck-rust flymake-go flymake-ruff fsharp-mode fsm
+                   github-notifier github-review glab gnu-elpa-keyring-update go-errcheck go-imports
+                   go-mode go-playground go-scratch golint gotham-theme haskell-mode hcl-mode helm
+                   helm-xref hound ido-complete-space-or-hyphen ido-vertical-mode importmagic
+                   jq-mode js-comint js-doc json-mode jsonnet-mode jss jupyter key-chord lsp-mode
+                   lsp-pyright lsp-ui markdown-preview-eww markdown-preview-mode mediawiki
+                   multiple-cursors node-resolver nodejs-repl nvm ob-mermaid omnisharp org-jira
+                   ox-clip ox-gfm pabbrev php-mode poly-ansible poly-markdown powershell prettier
+                   prettier-js protobuf-mode pyenv-mode pyimport python-black python-isort
+                   python-pytest racer restclient rjsx-mode rust-mode rust-playground scss-mode smex
                    string-inflection sublime-themes sx terraform-mode tide todoist tree-sitter
-                   tree-sitter-langs typescript-mode typing typing-practice urlenc vue-mode web web-mode wiki
-                   ws-trim xml-rpc yafolding yasnippet-snippets zoom-frm ztree))
+                   tree-sitter-langs typescript-mode typing urlenc vue-mode web web-mode xml-rpc
+                   yafolding yasnippet-snippets zoom-frm ztree))
+ '(package-vc-selected-packages
+   '((zoom-frm :url "https://github.com/emacsmirror/zoom-frm")
+     (frame-cmds :url "https://github.com/emacsmirror/frame-cmds")
+     (frame-fns :url "https://github.com/emacsmirror/frame-fns")))
  '(request-backend 'url-retrieve)
  '(session-use-package t)
  '(tab-stop-list
