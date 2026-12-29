@@ -1,0 +1,10 @@
+[filter "lfs"]
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+[user]
+	name = Saqib Rokadia
+	email = saqib@saqibr.com
+[includeIf "gitdir:~/ee/"]
+	path = ~/.gitconfig-ee

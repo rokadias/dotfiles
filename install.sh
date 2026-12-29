@@ -12,10 +12,24 @@ linkIfNotExists() {
     local BASENAME=$(basename $SOURCE)
     local DESTINATION=$DEST_PATH/$PREFIX$BASENAME
 
-    if [[ ( -f "$SOURCE" ) && ( ! -f "$DESTINATION" ) ]] || [[ ( -d "$SOURCE" ) && ( ! -d "$DESTINATION" ) ]]; then
-        echo "Linking: $SOURCE to $DESTINATION"
-        ln -s $SOURCE $DESTINATION
+    # Must stay self-contained: exesudo copies only this function into a root shell.
+    if [[ -L "$DESTINATION" ]]; then
+        if [[ "$(readlink -f "$DESTINATION")" == "$(readlink -f "$SOURCE")" ]]; then
+            return 0  # Already linked.
+        elif [[ ! -e "$DESTINATION" ]]; then
+            echo "Replacing broken link: $DESTINATION"
+            rm "$DESTINATION"
+        else
+            echo "Skipping: $DESTINATION links to $(readlink "$DESTINATION"), not $SOURCE"
+            return 0
+        fi
+    elif [[ -e "$DESTINATION" ]]; then
+        echo "Skipping: $DESTINATION exists and isn't a link; move it aside to link $SOURCE"
+        return 0
     fi
+
+    echo "Linking: $SOURCE to $DESTINATION"
+    ln -s "$SOURCE" "$DESTINATION"
 }
 export linkIfNotExists
 
