@@ -2,7 +2,8 @@
 
 import Control.Monad
 import Data.Function (on)
-import Data.List ( findIndex, sortBy )
+import Data.List ( findIndex, maximumBy, sortBy )
+import Data.Ord ( comparing )
 import Graphics.X11.ExtraTypes.XF86
 import System.IO
 import Text.Regex.Posix ((=~))
@@ -139,7 +140,7 @@ myKeys =
 --
 -- default tiling algorithm partitions the screen into two panes
 
-myLayout = lessBorders NoInactiveBorder Full ||| tiled
+myLayout = lessBorders NoInactiveRightmostBorder (Full ||| tiled)
   where
      -- default tiling algorithm partitions the screen into two panes
      tiled   = Tall nmaster delta ratio
@@ -153,11 +154,19 @@ myLayout = lessBorders NoInactiveBorder Full ||| tiled
      -- Percent of screen to increment by when resizing panes
      delta   = 3/100
 
--- Only the focused window keeps its border.
-data NoInactiveBorder = NoInactiveBorder deriving (Read, Show)
+-- With more than two screens, only the focused window keeps its border on the
+-- rightmost one.
+data NoInactiveRightmostBorder = NoInactiveRightmostBorder deriving (Read, Show)
 
-instance SetsAmbiguous NoInactiveBorder where
-  hiddens _ wset _ _ wrs = [ w | (w, _) <- wrs, Just w /= W.peek wset ]
+instance SetsAmbiguous NoInactiveRightmostBorder where
+  hiddens _ wset _ _ wrs
+    | length screens > 2 =
+        [ w | (w, _) <- wrs, Just w /= W.peek wset, w `elem` onRightmost ]
+    | otherwise = []
+    where
+      screens = W.screens wset
+      rightmost = maximumBy (comparing (rect_x . screenRect . W.screenDetail)) screens
+      onRightmost = W.integrate' (W.stack (W.workspace rightmost))
 
 -- Helpers --
 -- avoidMaster:  Avoid the master window, but otherwise manage new windows normally
